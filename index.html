@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>AURA & ESSENCE — Luxury Perfumery</title>
+<meta name="description" content="Crafted memories in every drop. Luxury niche fragrances by Aura & Essence." />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Plus+Jakarta+Sans:wght@300;400;500;600&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+<link rel="stylesheet" href="style.css" />
+</head>
+<body>
+<!-- ============ NAVIGATION ============ -->
+<header class="nav" id="nav">
+  <div class="nav__inner">
+    <button class="nav__burger" id="burger" aria-label="Open menu"><i class="fa-solid fa-bars"></i></button>
+    <a href="#top" class="nav__logo">AURA <span>&amp;</span> ESSENCE</a>
+    <nav class="nav__links" id="navLinks">
+      <a href="#shop">Shop</a>
+      <a href="#quiz" data-open-quiz>Scent Quiz</a>
+      <a href="#about">About</a>
+      <a href="#contact">Contact</a>
+    </nav>
+    <div class="nav__actions">
+      <div class="search">
+        <i class="fa-solid fa-magnifying-glass"></i>
+        <input type="search" id="search" placeholder="Search fragrances" aria-label="Search fragrances" />
+      </div>
+      <button class="cart-btn" id="cartBtn" aria-label="Open cart">
+        <i class="fa-solid fa-bag-shopping"></i><span class="cart-btn__count" id="cartCount">0</span>
+      </button>
+    </div>
+  </div>
+  <div class="mobile-search"><div class="search"><i class="fa-solid fa-magnifying-glass"></i><input type="search" id="searchMobile" placeholder="Search fragrances" aria-label="Search fragrances" /></div></div>
+</header>
+
+<!-- ============ HERO ============ -->
+<section class="hero" id="top">
+  <div class="hero__media"></div>
+  <div class="hero__content">
+    <p class="eyebrow">Maison de Parfum · Est. 2026</p>
+    <h1>Crafted Memories<br /><em>in Every Drop</em></h1>
+    <p class="hero__sub">Small-batch fragrances composed in Grasse, bottled for the moments you never want to forget.</p>
+    <div class="hero__cta">
+      <a href="#shop" class="btn btn--light">Explore Collection</a>
+      <button class="btn btn--ghost" data-open-quiz>Find Your Scent</button>
+    </div>
+  </div>
+</section>
+
+<!-- ============ SHOP ============ -->
+<section class="shop" id="shop">
+  <div class="section-head">
+    <p class="eyebrow">The Collection</p>
+    <h2>Signature Fragrances</h2>
+  </div>
+  <div class="toolbar">
+    <div class="filters" id="filters">
+      <button class="chip is-active" data-family="All">All</button>
+      <button class="chip" data-family="Woody">Woody</button>
+      <button class="chip" data-family="Floral">Floral</button>
+      <button class="chip" data-family="Fresh">Fresh</button>
+      <button class="chip" data-family="Oriental">Oriental</button>
+    </div>
+    <label class="sort">Sort by
+      <select id="sort">
+        <option value="featured">Featured</option>
+        <option value="low">Price: Low to High</option>
+        <option value="high">Price: High to Low</option>
+      </select>
+    </label>
+  </div>
+  <div class="grid" id="grid"></div>
+  <p class="empty" id="empty" hidden>No fragrances match your search.</p>
+</section>
+
+<!-- ============ QUIZ BANNER ============ -->
+<section class="quiz-banner" id="quiz">
+  <p class="eyebrow">Three questions · One signature</p>
+  <h2>Find Your Signature Scent</h2>
+  <p>Tell us where you're going and how you want to feel. We'll find the bottle.</p>
+  <button class="btn btn--dark" data-open-quiz>Begin the Quiz</button>
+</section>
+
+<!-- ============ ABOUT ============ -->
+<section class="about" id="about">
+  <div class="about__img"></div>
+  <div class="about__text">
+    <p class="eyebrow">Our Story</p>
+    <h2>Perfume as memory, bottled.</h2>
+    <p>Aura &amp; Essence began in a tiny atelier with one belief: a fragrance should tell your story, not ours. Every composition is hand-blended in batches of 300, aged for six weeks, and finished with rare naturals sourced from growers we know by name.</p>
+    <p>No synthetics for shortcuts. No fillers. Just essence.</p>
+  </div>
+</section>
+
+<!-- ============ FOOTER ============ -->
+<footer class="footer" id="contact">
+  <div class="footer__grid">
+    <div>
+      <a href="#top" class="nav__logo">AURA <span>&amp;</span> ESSENCE</a>
+      <p class="muted">Independent perfumery composing modern heirlooms. Hand-blended in Grasse, shipped worldwide.</p>
+    </div>
+    <div>
+      <h4>Explore</h4>
+      <a href="#shop">Shop All</a><a href="#quiz" data-open-quiz>Scent Quiz</a><a href="#about">Our Story</a>
+    </div>
+    <div>
+      <h4>Contact</h4>
+      <a href="mailto:hello@auraessence.com">hello@auraessence.com</a><span class="muted">12 Rue de la Paix, Paris</span>
+    </div>
+    <div>
+      <h4>The Letter</h4>
+      <p class="muted">New releases and private sales, first.</p>
+      <form class="newsletter" id="newsletter" novalidate>
+        <input type="email" id="email" placeholder="Your email address" aria-label="Email" />
+        <button class="btn btn--dark" type="submit">Join</button>
+      </form>
+      <p class="form-msg" id="formMsg"></p>
+    </div>
+  </div>
+  <p class="footer__bottom">© 2026 Aura &amp; Essence. All rights reserved.</p>
+</footer>
+
+<!-- ============ CART DRAWER ============ -->
+<div class="overlay" id="overlay"></div>
+<aside class="drawer" id="drawer" aria-label="Shopping cart">
+  <div class="drawer__head">
+    <h3>Your Bag</h3>
+    <button class="icon-btn" id="closeCart" aria-label="Close cart"><i class="fa-solid fa-xmark"></i></button>
+  </div>
+  <div class="shipping">
+    <p id="shipMsg"></p>
+    <div class="bar"><span id="shipBar"></span></div>
+  </div>
+  <div class="drawer__items" id="cartItems"></div>
+  <div class="drawer__foot">
+    <div class="row"><span>Subtotal</span><strong id="subtotal">$0</strong></div>
+    <button class="btn btn--dark btn--full" id="checkoutBtn">Proceed to Checkout</button>
+  </div>
+</aside>
+
+<!-- ============ GENERIC MODAL ============ -->
+<div class="modal" id="modal" aria-hidden="true">
+  <div class="modal__box" role="dialog" aria-modal="true">
+    <button class="icon-btn modal__close" id="closeModal" aria-label="Close"><i class="fa-solid fa-xmark"></i></button>
+    <div id="modalBody"></div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+<script src="script.js"></script>
+</body>
+</html>
